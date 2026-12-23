@@ -27,11 +27,26 @@ If the command does not appear, run `/reload-skills`. Run the copy again after e
 ## Use
 
 1. In the repository you want to change, type `/ai-software-factory <task>`.
-2. Read the brief. No files are written before you approve it.
+2. Read the brief. No files are written before you approve it (except with `--auto`, below).
 3. Type `/model sonnet`, then `/effort medium`, so the build does not run on Opus.
 4. Reply `approve`, or `approve with outside tools`.
 
 Ask for a branch, push or pull request in the task if you want one. The factory never merges or deploys.
+
+### Without approval: `--auto`
+
+```text
+/ai-software-factory --auto <task>
+```
+
+`--auto` must come first. Instead of waiting for you, a separate agent checks the brief against your request, then the factory builds it on a new local branch. The report lists every assumption it made.
+
+- It needs a Git repository with a clean working tree.
+- It still stops and asks about deleting data, migrations, money, new dependencies, weaker security, breaking a public contract, live services or an unclear goal.
+- It stops if the brief check does not pass.
+- Changes stay uncommitted on the branch unless you ask for delivery.
+- Claude Code can still ask for permission to run commands, so allow your test commands first.
+- Opus coordinates the whole run, so it costs more than approving the brief and switching to Sonnet.
 
 ## Models
 
@@ -62,4 +77,4 @@ Outside tools are allowed for the AI software factory.
 
 ## Status
 
-Tested on Windows with full runs on small Python projects, with and without outside tools. Not yet tested in a full run: pull requests, a NOT READY verdict, resuming an interrupted run, and the final review on Sonnet.
+Tested on Windows with full runs on small Python projects: with approval, with outside tools, and with `--auto`. Not yet tested in a full run: `--auto` together with outside tools, pull requests, a NOT READY verdict, and resuming an interrupted run.

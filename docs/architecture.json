@@ -79,7 +79,7 @@
       "id": "approval",
       "type": "external",
       "label": "Approval Gate",
-      "sublabel": "stops until you approve",
+      "sublabel": "you, or a check with --auto",
       "pos": [
         700,
         200
@@ -311,7 +311,7 @@
       "id": "start",
       "from": "approval",
       "to": "integrate",
-      "label": "if approved",
+      "label": "if passed",
       "variant": "emphasis"
     },
     {
@@ -471,6 +471,16 @@
         "They send your code to Google, OpenAI, GitHub or OpenCode",
         "No Git access; the lead checks files and reruns tests",
         "If one fails or hits a limit, Claude does the work"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "--auto: no approval needed",
+      "items": [
+        "A separate agent checks the brief against your request",
+        "Builds on a new local branch and lists its assumptions",
+        "Stops and asks about data loss, money, new dependencies or unclear goals",
+        "Opus coordinates the whole run"
       ]
     }
   ]
