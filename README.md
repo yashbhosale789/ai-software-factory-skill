@@ -78,3 +78,7 @@ Outside tools are allowed for the AI software factory.
 ## Status
 
 Tested on Windows with full runs on small Python projects: with approval, with outside tools, and with `--auto`. Not yet tested in a full run: `--auto` together with outside tools, pull requests, a NOT READY verdict, and resuming an interrupted run.
+
+## Licence
+
+[MIT](LICENSE)
