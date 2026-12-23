@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI Software Factory: Architecture",
+    "locale": "en",
+    "output": "docs/architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "You"
+        },
+        "security": {
+          "label": "Opus 5.6: decisions"
+        },
+        "backend": {
+          "label": "Sonnet 5.6: coordinating, reviewing"
+        },
+        "messagebus": {
+          "label": "Haiku or Sonnet, by task"
+        },
+        "database": {
+          "label": "Files"
+        },
+        "cloud": {
+          "label": "GitHub"
+        },
+        "frontend": {
+          "label": "Outside tools, only if you allow them"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "task, then approval",
+      "pos": [
+        700,
+        40
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "planner",
+      "type": "security",
+      "label": "Lead: Plan",
+      "sublabel": "Opus 5.6 / high",
+      "pos": [
+        1060,
+        120
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "research",
+      "type": "messagebus",
+      "label": "Research Agents",
+      "sublabel": "Haiku 5.5 or Sonnet 5.6",
+      "pos": [
+        1350,
+        120
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "approval",
+      "type": "external",
+      "label": "Approval Gate",
+      "sublabel": "stops until you approve",
+      "pos": [
+        700,
+        200
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "workers",
+      "type": "messagebus",
+      "label": "Claude Workers",
+      "sublabel": "Haiku 5.5 or Sonnet 5.6",
+      "pos": [
+        330,
+        270
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "Your Repository",
+      "sublabel": "each worker owns its files",
+      "pos": [
+        40,
+        370
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "integrate",
+      "type": "backend",
+      "label": "Lead: Build",
+      "sublabel": "Sonnet 5.6 / medium",
+      "pos": [
+        700,
+        370
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "records",
+      "type": "database",
+      "label": "Run Records",
+      "sublabel": "docs/factory-runs/<run-id>/",
+      "pos": [
+        1060,
+        270
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "checker",
+      "type": "backend",
+      "label": "Checker (QA + Review)",
+      "sublabel": "Sonnet 5.6 / medium",
+      "pos": [
+        700,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "final",
+      "type": "backend",
+      "label": "Final Reviewer",
+      "sublabel": "Sonnet 5.6, Opus if risky",
+      "pos": [
+        700,
+        700
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "external",
+      "label": "Verdict",
+      "sublabel": "READY or NOT READY",
+      "pos": [
+        700,
+        860
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "deliver",
+      "type": "backend",
+      "label": "Lead: Deliver",
+      "sublabel": "Sonnet 5.6 / medium",
+      "pos": [
+        1060,
+        860
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub",
+      "sublabel": "never merges or deploys",
+      "pos": [
+        1060,
+        690
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "outcode",
+      "type": "frontend",
+      "label": "Antigravity",
+      "sublabel": "Gemini Helium low / medium",
+      "pos": [
+        330,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "copilot",
+      "type": "frontend",
+      "label": "Copilot (backup)",
+      "sublabel": "auto model, small jobs",
+      "pos": [
+        330,
+        630
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "codex",
+      "type": "frontend",
+      "label": "Codex Review",
+      "sublabel": "GPT-6 Luna / medium",
+      "pos": [
+        1060,
+        378
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "opencode",
+      "type": "frontend",
+      "label": "OpenCode",
+      "sublabel": "Big Pickle, public repos",
+      "pos": [
+        1350,
+        860
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "task",
+      "from": "user",
+      "to": "planner",
+      "label": "task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ask",
+      "from": "planner",
+      "to": "research",
+      "label": "questions"
+    },
+    {
+      "id": "findings",
+      "from": "research",
+      "to": "planner",
+      "label": "findings",
+      "variant": "dashed"
+    },
+    {
+      "id": "brief",
+      "from": "planner",
+      "to": "approval",
+      "label": "brief",
+      "variant": "emphasis"
+    },
+    {
+      "id": "approve",
+      "from": "user",
+      "to": "approval",
+      "label": "approve or revise",
+      "variant": "security"
+    },
+    {
+      "id": "start",
+      "from": "approval",
+      "to": "integrate",
+      "label": "if approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "dispatch",
+      "from": "integrate",
+      "to": "workers",
+      "label": "subtasks, repairs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "handoff",
+      "from": "workers",
+      "to": "integrate",
+      "label": "changes + evidence",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edit",
+      "from": "workers",
+      "to": "repo",
+      "label": "edits"
+    },
+    {
+      "id": "log",
+      "from": "integrate",
+      "to": "records",
+      "label": "status, evidence"
+    },
+    {
+      "id": "to-check",
+      "from": "integrate",
+      "to": "checker",
+      "label": "integrated code",
+      "variant": "emphasis"
+    },
+    {
+      "id": "check-fail",
+      "from": "checker",
+      "to": "integrate",
+      "label": "failures, max 3 cycles",
+      "variant": "dashed"
+    },
+    {
+      "id": "to-final",
+      "from": "checker",
+      "to": "final",
+      "label": "all checks pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "final-fail",
+      "from": "final",
+      "to": "integrate",
+      "label": "blockers",
+      "variant": "dashed"
+    },
+    {
+      "id": "decide",
+      "from": "final",
+      "to": "verdict",
+      "label": "decides",
+      "variant": "emphasis"
+    },
+    {
+      "id": "to-deliver",
+      "from": "verdict",
+      "to": "deliver",
+      "label": "READY, if asked",
+      "variant": "emphasis"
+    },
+    {
+      "id": "publish",
+      "from": "deliver",
+      "to": "github",
+      "label": "branch, PR, approved issues"
+    },
+    {
+      "id": "out-dispatch",
+      "from": "integrate",
+      "to": "outcode",
+      "label": "routine, standard"
+    },
+    {
+      "id": "out-handoff",
+      "from": "outcode",
+      "to": "integrate",
+      "label": "changes + output",
+      "variant": "dashed"
+    },
+    {
+      "id": "out-edit",
+      "from": "outcode",
+      "to": "repo"
+    },
+    {
+      "id": "out-backup",
+      "from": "outcode",
+      "to": "copilot",
+      "label": "if it hits a limit",
+      "variant": "dashed"
+    },
+    {
+      "id": "review-ask",
+      "from": "integrate",
+      "to": "codex",
+      "label": "full diff, once"
+    },
+    {
+      "id": "review-back",
+      "from": "codex",
+      "to": "integrate",
+      "label": "findings",
+      "variant": "dashed"
+    },
+    {
+      "id": "pr-text",
+      "from": "opencode",
+      "to": "deliver",
+      "label": "PR text"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Opus 5.6: decisions only",
+      "items": [
+        "Plan and brief, at high effort",
+        "Final review of risky tasks: security, money, data loss, concurrency",
+        "Mid-build plan changes or stuck subtasks, only if needed"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "How each worker's model is chosen",
+      "items": [
+        "Routine: Haiku 5.5 / medium, or Gemini Helium / low",
+        "Needs judgment: Sonnet 5.6 / medium, or Gemini Helium / medium",
+        "Complex, such as security or money: always Sonnet 5.6 / high",
+        "After one failed repair: one tier up"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reviews and delivery",
+      "items": [
+        "Checker: tests the criteria and reads the diff",
+        "Only the Checker can clear its own FAIL",
+        "Final Reviewer: compares the result with your request",
+        "Delivery is optional, and you approve each issue"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Outside tools: off by default",
+      "items": [
+        "Reply “approve with outside tools” to turn them on",
+        "They send your code to Google, OpenAI, GitHub or OpenCode",
+        "No Git access; the lead checks files and reruns tests",
+        "If one fails or hits a limit, Claude does the work"
+      ]
+    }
+  ]
+}

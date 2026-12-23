@@ -1,0 +1,65 @@
+# AI Software Factory
+
+A Claude Code skill that takes a software task through a team of agents: research, a brief you approve, test-first coding, independent checks, and a READY or NOT READY verdict.
+
+![Architecture](docs/architecture.svg)
+
+Download [docs/architecture.html](docs/architecture.html) and open it in a browser for the interactive version. Its source is [docs/architecture.json](docs/architecture.json).
+
+## Install
+
+macOS, Linux or Git Bash:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r ai-software-factory ~/.claude/skills/
+```
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item ai-software-factory "$HOME\.claude\skills\" -Recurse -Force
+```
+
+If the command does not appear, run `/reload-skills`. Run the copy again after each change to `ai-software-factory/SKILL.md`.
+
+## Use
+
+1. In the repository you want to change, type `/ai-software-factory <task>`.
+2. Read the brief. No files are written before you approve it.
+3. Type `/model sonnet`, then `/effort medium`, so the build does not run on Opus.
+4. Reply `approve`, or `approve with outside tools`.
+
+Ask for a branch, push or pull request in the task if you want one. The factory never merges or deploys.
+
+## Models
+
+| Work | Model |
+|---|---|
+| Plan, brief and hard decisions | Opus 5.6 |
+| Research | Haiku 5.5 or Sonnet 5.6 |
+| Coordinating and QA | Sonnet 5.6 |
+| Coding | Haiku 5.5 or Sonnet 5.6, by difficulty |
+| Final review | Sonnet 5.6, or Opus 5.6 for risky tasks |
+
+## Outside tools (optional)
+
+These reduce Claude usage. They are off by default because they **send your code to other companies**.
+
+| Tool | Work |
+|---|---|
+| Antigravity CLI (`agy`) | Routine and standard coding |
+| Codex CLI | One code review per run |
+| Copilot CLI | Backup for small coding jobs |
+| OpenCode | Pull request text, public repositories only |
+
+Install and sign in to the ones you want. If one is missing, fails or hits its limit, Claude does that work. To allow them for a whole project, add this line to its `CLAUDE.md`:
+
+```text
+Outside tools are allowed for the AI software factory.
+```
+
+## Status
+
+Tested on Windows with full runs on small Python projects, with and without outside tools. Not yet tested in a full run: pull requests, a NOT READY verdict, resuming an interrupted run, and the final review on Sonnet.
