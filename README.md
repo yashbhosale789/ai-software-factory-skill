@@ -79,6 +79,15 @@ Outside tools are allowed for the AI software factory.
 
 Tested on Windows with full runs on small Python projects: with approval, with outside tools, and with `--auto`. Not yet tested in a full run: `--auto` together with outside tools, pull requests, a NOT READY verdict, and resuming an interrupted run.
 
+## Next steps
+
+A possible next step is a desktop app for this workflow. Nothing is built yet. Ideas so far:
+
+- Read, change and approve briefs
+- Watch the agents work in real time
+- Choose the model for each step
+- Track cost and test evidence in one place
+
 ## Licence
 
 [MIT](LICENSE)
