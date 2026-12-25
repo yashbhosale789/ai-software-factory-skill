@@ -169,6 +169,8 @@ Run, where applicable: build and static checks (format, lint, types: ruff/mypy, 
 
 Record each check's command, environment, tested revision, result and evidence: **PASS / FAIL / BLOCKED / NOT APPLICABLE (with reason)**. A required check that is skipped or unavailable blocks readiness. Never weaken a test to make it pass. **Only the Checker clears its own FAIL**, by rechecking after a repair: the lead never downgrades one to a suggestion or a known limitation. If the lead thinks a FAIL is wrong, it asks the Checker to reconsider with evidence; if they still disagree, the user decides.
 
+**Named risks.** Give the Checker every risk listed in the brief, plus any found during the build, and have it record a result for each one. Any unresolved problem with a named risk is a FAIL, however small, never a note or suggestion.
+
 Send each failure back to the responsible worker with `SendMessage` (moving up a tier as described under Models), integrate, re-run the affected checks and then the final suite. After three unsuccessful repair cycles on the same failure, stop, preserve progress and report the blocker.
 
 ## 6. Final review
@@ -178,7 +180,7 @@ Once the work is complete, repairs are done and the final suite passes, dispatch
 - compares the result with what the user asked for, and flags anything missing, wrong or not requested;
 - reruns the final suite and confirms the tested revision matches the files;
 - compares the tests with the baseline (`git diff <hash> -- <path>`, or `git diff HEAD` for files with no recorded hash) and decides NOT READY if an existing test was changed, removed or skipped after the baseline without the user's recorded approval;
-- challenges the evidence, including the Red results and any check marked NOT APPLICABLE, and decides NOT READY if any Checker FAIL was not cleared by the Checker or the user;
+- challenges the evidence, including the Red results and any check marked NOT APPLICABLE, and decides NOT READY if any Checker FAIL was not cleared by the Checker or the user, or if a named risk has no result or an unresolved problem reported only as a note;
 - decides **READY** or **NOT READY** against the conditions below, listing blockers separately from suggestions.
 
 Its blockers go through the same repair loop and limit; afterwards it rechecks the affected parts and the test baseline through `SendMessage`. You cannot overrule a NOT READY; if you disagree, show the user both views. Record its decision in `readiness.md`.
