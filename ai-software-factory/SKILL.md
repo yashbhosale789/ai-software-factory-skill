@@ -161,6 +161,8 @@ Integrate in dependency order, preserve unrelated changes, and re-run checks aft
 
 ## 5. Verify
 
+**Test baseline.** Before dispatching the Checker, run `git hash-object -w` on every test file, fixture, snapshot and test configuration that differs from `HEAD`, untracked ones included, and record each path and hash in `verification.md`. `HEAD` is the baseline for the rest. From here on, repairs may add tests, but changing, removing or skipping an existing one needs the user's approval, in every mode. A worker who thinks a test is wrong reports it instead of editing it; the lead then shows the user the test, the proposed change and the reason, and pauses. Record the answer in `request.md`, and refresh a baseline hash only for an approved change. State this rule in every repair message.
+
 Dispatch a fresh **Checker** that authored none of the changes (never a `fork`, which inherits your context). It does two passes and reports them separately: QA derives tests from the acceptance criteria, including negative, boundary and failure cases; code review reads the integrated diff for correctness, maintainability and security. It judges the code and its behavior, not worker summaries. If Codex does the code review, the Checker does QA only; if Codex fails, the Checker does both. Split it into two agents only when the diff is too large for one.
 
 Run, where applicable: build and static checks (format, lint, types: ruff/mypy, eslint/`tsc --noEmit`), unit, integration, end-to-end acceptance, regression, security, performance and reliability, migration, packaging, configuration and rollback.
@@ -175,10 +177,11 @@ Once the work is complete, repairs are done and the final suite passes, dispatch
 
 - compares the result with what the user asked for, and flags anything missing, wrong or not requested;
 - reruns the final suite and confirms the tested revision matches the files;
+- compares the tests with the baseline (`git diff <hash> -- <path>`, or `git diff HEAD` for files with no recorded hash) and decides NOT READY if an existing test was changed, removed or skipped after the baseline without the user's recorded approval;
 - challenges the evidence, including the Red results and any check marked NOT APPLICABLE, and decides NOT READY if any Checker FAIL was not cleared by the Checker or the user;
 - decides **READY** or **NOT READY** against the conditions below, listing blockers separately from suggestions.
 
-Its blockers go through the same repair loop and limit; afterwards it rechecks the affected parts through `SendMessage`. You cannot overrule a NOT READY; if you disagree, show the user both views. Record its decision in `readiness.md`.
+Its blockers go through the same repair loop and limit; afterwards it rechecks the affected parts and the test baseline through `SendMessage`. You cannot overrule a NOT READY; if you disagree, show the user both views. Record its decision in `readiness.md`.
 
 ## Readiness
 

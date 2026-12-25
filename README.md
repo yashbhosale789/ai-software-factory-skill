@@ -2,6 +2,8 @@
 
 A Claude Code skill that takes a software task through a team of agents: research, a brief you approve, test-first coding, independent checks, and a READY or NOT READY verdict.
 
+It is for solo developers who have nobody to question the plan or review the code. It is not a replacement for a team.
+
 ![Architecture](docs/architecture.svg)
 
 Download [docs/architecture.html](docs/architecture.html) and open it in a browser for the interactive version. Its source is [docs/architecture.json](docs/architecture.json).
